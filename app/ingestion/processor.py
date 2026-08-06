@@ -157,7 +157,7 @@ def process_file(file_path: str, filename: str, source_type: str, skip_raw_uploa
                 return
 
             # Step 4: Upload PROCESSED metadata to GCS (PROCESSED bucket — safe, no loop risk)
-            processed_data     = {"filename": filename, "chunks": chunks, "source_type": source_type}
+            processed_data = {"filename": filename, "chunks": chunks, "source_type": source_type}
             processed_gcs_path = f"{source_type}/{filename}.json"
             upload_to_gcs(processed_data, settings.PROCESSED_BUCKET, processed_gcs_path, is_json=True)
 
