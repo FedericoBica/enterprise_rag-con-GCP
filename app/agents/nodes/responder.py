@@ -2,12 +2,6 @@ import logfire
 from app.agents.state import AgentState
 from app.gateway import portkey_client, extract_cache_status
 
-llm = ChatGroq(
-    api_key=settings.GROQ_API_KEY,
-    model=settings.GROQ_MODEL,
-    temperature=0
-)
-
 def generate_node(state: AgentState):
     """
     Sintetiza una respuesta usando Documentation Context y Conversation History.

@@ -4,6 +4,7 @@ import requests
 import time
 import uuid
 import logfire
+import subprocess
 from dotenv import load_dotenv
 
 
@@ -86,10 +87,22 @@ if prompt := st.chat_input("Ask about your documentation..."):
                     # DISTRIBUTED TRACE: Calling Backend
                     with logfire.span("📡 Calling RAG Backend"):
                         # Get backend URL from env, or default to local if not set
-                        base_url = os.getenv("BACKEND_URL", "http://localhost:8000")
+                        base_url = os.getenv("BACKEND_URL", "http://localhost:8001")
                         url = f"{base_url}/query"
                         payload = {"q": prompt, "thread_id": st.session_state.session_id}
-                        response = requests.post(url, json=payload, timeout=60)
+                        token = subprocess.check_output(
+                            ["gcloud", "auth", "print-identity-token"],
+                            text=True,
+                        ).strip()
+
+                        response = requests.post(
+                            url,
+                            json=payload,
+                            headers={"Authorization": f"Bearer {token}"},
+                            timeout=60,
+                        )
+
+                        response.raise_for_status()
                         data = response.json()
                     
                     # Show Reasoning Steps from Backend

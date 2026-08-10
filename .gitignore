@@ -16,3 +16,4 @@ env/
 .logfire
 
 .env
+streamlit-sa.json
